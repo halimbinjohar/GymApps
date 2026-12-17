@@ -120,6 +120,8 @@ export default function RegisterScreen({ onSignIn, onRegistered }) {
           placeholder="At least 6 characters"
           placeholderTextColor="#8e8e93"
           secureTextEntry
+          autoCapitalize="none"
+          autoCorrect={false}
           textContentType="newPassword"
           autoComplete="new-password"
         />
@@ -132,6 +134,8 @@ export default function RegisterScreen({ onSignIn, onRegistered }) {
           placeholder="Repeat the password"
           placeholderTextColor="#8e8e93"
           secureTextEntry
+          autoCapitalize="none"
+          autoCorrect={false}
           textContentType="newPassword"
           autoComplete="new-password"
         />

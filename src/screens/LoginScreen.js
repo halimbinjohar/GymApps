@@ -83,6 +83,8 @@ export default function LoginScreen({ onCreateAccount }) {
           placeholder="Password"
           placeholderTextColor="#8e8e93"
           secureTextEntry
+          autoCapitalize="none"
+          autoCorrect={false}
           textContentType="password"
           autoComplete="password"
         />

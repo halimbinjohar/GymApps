@@ -51,11 +51,11 @@ export function formatWeight(kg, unit) {
 export function dayState(date, today, finishedDates) {
   const routine = PLAN[date.getDay()];
   const finished = finishedDates.some((done) => sameDay(done, date));
-  if (finished) return 'Done';
-  if (!routine) return 'Rest';
-  if (sameDay(date, today)) return 'Now';
-  if (date < today) return 'Missed';
-  return 'Upcoming';
+  if (finished) return 'done';
+  if (!routine) return 'rest';
+  if (sameDay(date, today)) return 'now';
+  if (date < today) return 'missed';
+  return 'upcoming';
 }
 
 export function monthCells(cursor) {
