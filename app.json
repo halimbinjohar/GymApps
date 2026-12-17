@@ -2,14 +2,17 @@
   "expo": {
     "name": "GymApps",
     "slug": "GymApps",
+    "scheme": "gymapps",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.halimgym.gymapps"
     },
     "android": {
+      "package": "halimgym.com",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -19,6 +22,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.903072576023-apoba9o8eb6aeu3f9ojsier6mjlcakjb"
+        }
+      ]
+    ]
   }
 }

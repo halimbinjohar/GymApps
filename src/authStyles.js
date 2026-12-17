@@ -1,0 +1,143 @@
+import { StyleSheet } from 'react-native';
+
+export const authStyles = StyleSheet.create({
+  kicker: {
+    color: '#FFEE00',
+    fontSize: 13,
+    fontWeight: '700',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+    marginBottom: 4,
+  },
+  greeting: {
+    fontFamily: 'GreatVibes_400Regular',
+    color: '#FFEE00',
+    fontSize: 40,
+    lineHeight: 48,
+  },
+  motiveRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 16,
+  },
+  motive: {
+    flex: 1,
+    backgroundColor: '#1c1c1e',
+    borderRadius: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 10,
+  },
+  motiveMark: {
+    color: '#FFEE00',
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 0.4,
+  },
+  motiveText: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontWeight: '700',
+    marginTop: 6,
+  },
+  formCard: {
+    backgroundColor: '#1c1c1e',
+    borderRadius: 16,
+    padding: 16,
+  },
+  fieldLabel: {
+    color: '#8e8e93',
+    fontSize: 13,
+    fontWeight: '600',
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    marginBottom: 8,
+    marginTop: 8,
+  },
+  input: {
+    backgroundColor: '#000000',
+    color: '#ffffff',
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+    fontSize: 17,
+    marginBottom: 8,
+  },
+  error: {
+    color: '#ff453a',
+    fontSize: 15,
+    lineHeight: 21,
+    marginTop: 12,
+  },
+  button: {
+    marginTop: 20,
+    backgroundColor: '#FFEE00',
+    borderRadius: 12,
+    minHeight: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  buttonDisabled: {
+    opacity: 0.5,
+  },
+  buttonText: {
+    color: '#000000',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  switchRow: {
+    marginTop: 20,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  switchText: {
+    color: '#8e8e93',
+    fontSize: 15,
+  },
+  switchLink: {
+    color: '#FFEE00',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  notice: {
+    color: '#8e8e93',
+    fontSize: 16,
+    lineHeight: 22,
+    marginBottom: 16,
+  },
+  googleButton: {
+    marginTop: 0,
+    backgroundColor: '#ffffff',
+    borderRadius: 12,
+    minHeight: 52,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+  },
+  googleLogo: {
+    width: 18,
+    height: 18,
+  },
+  googleButtonText: {
+    color: '#000000',
+    fontSize: 17,
+    fontWeight: '700',
+  },
+  orRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 20,
+    marginVertical: 16,
+  },
+  orLine: {
+    flex: 1,
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: '#3a3a3c',
+  },
+  or: {
+    color: '#8e8e93',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+});
