@@ -1,6 +1,6 @@
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-const TABS = ['Today', 'Library', 'Progress', 'You'];
+const TABS = ['Today', 'Library', 'Progress', 'Profile'];
 const NAV_CLEARANCE = Platform.OS === 'android' ? 56 : 28;
 
 export default function TabBar({ tab, onChange }) {

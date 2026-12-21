@@ -2,7 +2,11 @@
 
 Progress is the history of finished sessions. It is not updated while you are typing a set, and it does not update because you opened the Progress screen.
 
-The sample below is the Tuesday on the flowchart. John Doe finishes Pull. Summary reads 48 min, 9,800 kg, and 1 PR. Today then marks Tuesday done.
+**First session account.** Progress may open from the tab bar, but the month is empty of finished squares, Volume by week is —, and Records stay empty. That matches First session home: no history yet.
+
+**Returning account.** The sample below is Tuesday on the flowchart. John Doe finishes Pull. Summary reads 48 min, 9,800 kg, and 1 PR. Today then marks Tuesday done.
+
+**Built so far.** Progress shows the month grid, Volume by week rows, and a Records section. Volume cells read — and Records stay a placeholder until Finish writes real history. Opening the screen still changes nothing. The rules below are the product contract.
 
 ## When each number changes
 
@@ -39,7 +43,7 @@ Editing the week plan does not move or delete a session already finished. Monday
 
 Only a ticked set in a finished session is counted. For each of those sets the app keeps the exercise, the weight, the reps, and the session it belongs to.
 
-Weight is stored in kilograms. If You is set to pounds, the screen converts for display and converts back when you type. Comparisons use kilograms, so changing the unit does not create a second record and does not erase one.
+Weight is stored in kilograms. If Profile is set to pounds, the screen converts for display and converts back when you type. Comparisons use kilograms, so changing the unit does not create a second record and does not erase one.
 
 Display rounding is not part of the comparison. 52 kg stored stays 52 kg. In pounds it is shown as the nearest 0.5 lb.
 

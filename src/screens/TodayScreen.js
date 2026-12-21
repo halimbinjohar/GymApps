@@ -4,35 +4,47 @@ import DayMark from '../components/DayMark';
 import { addDays, DAY_NAMES, DAY_SHORT, dayState, PLAN, sameDay, startOfWeek } from '../plan';
 import { ui } from '../theme';
 
-export default function TodayScreen({ name, today, finishedDates, sessionOpen, onStart, onOpenWeek }) {
+export default function TodayScreen({
+  name,
+  today,
+  finishedDates,
+  sessionOpen,
+  firstSession,
+  photo,
+  onStart,
+  onOpenWeek,
+}) {
   const routine = PLAN[today.getDay()];
   const week = Array.from({ length: 7 }, (_, index) => addDays(startOfWeek(today), index));
   const canTrain = Boolean(routine) && !finishedDates.some((done) => sameDay(done, today));
+  const showLastTime = !firstSession && routine === 'Pull';
+  const startLabel = sessionOpen ? 'Resume' : 'Start';
 
   return (
-    <View>
+    <View style={ui.view}>
       <View style={styles.header}>
         <View style={styles.headerText}>
           <Text style={styles.greeting}>Hello,</Text>
           <Text style={styles.greetingName}>{name.trim() || 'Lifter'}</Text>
         </View>
-        <Image source={require('../../assets/personprofile.jpg')} style={styles.avatar} />
+        <Image
+          source={photo ? { uri: photo } : require('../../assets/personprofile.jpg')}
+          style={styles.avatar}
+          accessibilityLabel="Profile image"
+        />
       </View>
+
+      {firstSession ? (
+        <Text style={styles.firstLead}>
+          This is your first session. Start opens today’s routine — no workout list.
+        </Text>
+      ) : null}
 
       <View style={styles.weekStrip}>
         {week.map((date) => {
           const state = dayState(date, today, finishedDates);
           const dayRoutine = PLAN[date.getDay()];
-          const caption =
-            state === 'done'
-              ? 'done'
-              : state === 'now'
-                ? 'now'
-                : state === 'missed'
-                  ? 'missed'
-                  : state === 'rest'
-                    ? 'rest'
-                    : dayRoutine;
+          const caption = state === 'upcoming' ? dayRoutine : state;
           return (
             <View key={date.toISOString()} style={styles.weekDay}>
               <Text style={[styles.weekLabel, sameDay(date, today) && styles.weekLabelToday]}>
@@ -48,7 +60,7 @@ export default function TodayScreen({ name, today, finishedDates, sessionOpen, o
       <View style={ui.card}>
         <Text style={ui.cardKicker}>{DAY_NAMES[today.getDay()]}</Text>
         <Text style={ui.cardTitle}>{routine || 'Rest'}</Text>
-        {routine === 'Pull' ? (
+        {showLastTime ? (
           <View style={ui.metaRow}>
             <Text style={ui.metaLabel}>Last time</Text>
             <Text style={ui.metaValue}>48 min</Text>
@@ -60,7 +72,7 @@ export default function TodayScreen({ name, today, finishedDates, sessionOpen, o
             onPress={onStart}
             style={({ pressed }) => [styles.primaryButton, pressed && ui.pressed]}
           >
-            <Text style={styles.primaryButtonText}>{sessionOpen ? 'Resume' : 'Start'}</Text>
+            <Text style={styles.primaryButtonText}>{startLabel}</Text>
           </Pressable>
         ) : null}
       </View>
@@ -72,7 +84,9 @@ export default function TodayScreen({ name, today, finishedDates, sessionOpen, o
       >
         <View>
           <Text style={styles.linkTitle}>Week plan</Text>
-          <Text style={styles.linkBody}>Which routine belongs to each day</Text>
+          <Text style={styles.linkBody}>
+            {firstSession ? 'See which routine belongs to each day' : 'Which routine belongs to each day'}
+          </Text>
         </View>
         <Text style={styles.linkChevron}>›</Text>
       </Pressable>
@@ -91,11 +105,17 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: 16,
   },
+  firstLead: {
+    color: '#8e8e93',
+    fontSize: 15,
+    lineHeight: 22,
+    marginBottom: 20,
+  },
   greeting: {
-    fontFamily: 'GreatVibes_400Regular',
     color: '#FFEE00',
     fontSize: 40,
     lineHeight: 48,
+    fontWeight: '700',
   },
   greetingName: {
     color: '#ffffff',

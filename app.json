@@ -5,7 +5,7 @@
     "scheme": "gymapps",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/logo.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
@@ -13,18 +13,21 @@
     },
     "android": {
       "package": "halimgym.com",
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      "icon": "./assets/logo.png"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "./plugins/withAndroidSdkLocation",
       "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow GymApps to choose your profile photo.",
+          "microphonePermission": false
+        }
+      ],
       [
         "@react-native-google-signin/google-signin",
         {

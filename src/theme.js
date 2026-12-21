@@ -1,6 +1,9 @@
 import { StyleSheet } from 'react-native';
 
 export const ui = StyleSheet.create({
+  view: {
+    marginVertical: '10%',
+  },
   card: {
     backgroundColor: '#1c1c1e',
     borderRadius: 16,

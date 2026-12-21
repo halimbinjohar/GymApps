@@ -21,16 +21,17 @@ function createAuth(app) {
   }
 }
 
+let app = null;
 let auth = null;
 let firebaseInitError = null;
 
 if (isFirebaseConfigured) {
   try {
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
     auth = createAuth(app);
   } catch (error) {
     firebaseInitError = error;
   }
 }
 
-export { auth, firebaseInitError, isFirebaseConfigured };
+export { app, auth, firebaseInitError, isFirebaseConfigured };

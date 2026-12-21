@@ -32,25 +32,18 @@ export default function LoginScreen({ onCreateAccount }) {
   }
 
   return (
-    <View>
+    <View style={ui.view}>
       <Text style={styles.greeting}>Hello,</Text>
       <Text style={ui.screenTitle}>Sign in</Text>
       <Text style={styles.notice}>The week is already planned. Open the log and train the day that is yours.</Text>
 
-
       <View style={styles.motiveRow}>
-        <View style={styles.motive}>
-          <Text style={styles.motiveMark}>01</Text>
-          <Text style={styles.motiveText}>Show up</Text>
-        </View>
-        <View style={styles.motive}>
-          <Text style={styles.motiveMark}>02</Text>
-          <Text style={styles.motiveText}>Log sets</Text>
-        </View>
-        <View style={styles.motive}>
-          <Text style={styles.motiveMark}>03</Text>
-          <Text style={styles.motiveText}>Come back</Text>
-        </View>
+        {['Show up', 'Log sets', 'Come back'].map((label, index) => (
+          <View key={label} style={styles.motive}>
+            <Text style={styles.motiveMark}>0{index + 1}</Text>
+            <Text style={styles.motiveText}>{label}</Text>
+          </View>
+        ))}
       </View>
 
       <View style={styles.formCard}>

@@ -1,18 +1,24 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { addDays, monthCells, sameDay, startOfWeek, weekSpan, WEEKDAY_LABELS } from '../plan';
+import { monthCells, sameDay, WEEKDAY_LABELS } from '../plan';
+import { bodyFatPercent, bodyMassIndex } from '../profile';
 import { ui } from '../theme';
 
-export default function ProgressScreen({ today, finishedDates }) {
+function formatMeasure(value, suffix = '') {
+  return value == null ? '—' : `${value.toFixed(1)}${suffix}`;
+}
+
+export default function ProgressScreen({ today, finishedDates, profile }) {
   const [cursor, setCursor] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
   const cells = monthCells(cursor);
   const currentMonth = cursor.getFullYear() === today.getFullYear() && cursor.getMonth() === today.getMonth();
-  const weeks = Array.from({ length: 8 }, (_, index) => addDays(startOfWeek(today), (index - 7) * 7));
   const title = cursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const bmi = bodyMassIndex(profile);
+  const bodyFat = bodyFatPercent(profile);
 
   return (
-    <View>
+    <View style={ui.view}>
       <Text style={ui.screenTitle}>Progress</Text>
       <Text style={ui.screenLead}>Finished sessions only. Opening this screen changes nothing.</Text>
 
@@ -57,15 +63,31 @@ export default function ProgressScreen({ today, finishedDates }) {
         })}
       </View>
 
-      <Text style={styles.sectionLabel}>Volume by week</Text>
-      {weeks.map((monday, index) => (
-        <View key={monday.toISOString()} style={styles.volumeRow}>
-          <Text style={[styles.volumeWeek, index === weeks.length - 1 && styles.volumeWeekCurrent]}>
-            {weekSpan(monday)}
-          </Text>
-          <Text style={styles.volumeValue}>—</Text>
+      <Text style={styles.sectionLabel}>Body</Text>
+      <View style={[ui.card, styles.bodyCard]}>
+        <View style={styles.bodyRow}>
+          <Text style={styles.bodyLabel}>BMI</Text>
+          <Text style={styles.bodyValue}>{formatMeasure(bmi)}</Text>
         </View>
-      ))}
+        <Text style={ui.bodyCopy}>
+          {bmi == null
+            ? 'Add body weight and height on Your profile to see BMI.'
+            : 'BMI uses body weight and height.'}
+        </Text>
+        <View style={styles.bodyRow}>
+          <Text style={styles.bodyLabel}>Body fat</Text>
+          <Text style={styles.bodyValue}>{formatMeasure(bodyFat, '%')}</Text>
+        </View>
+        <Text style={ui.bodyCopy}>
+          {bodyFat == null
+            ? profile.gender === 'female'
+              ? 'Add height, neck, waist, and hips on Profile to estimate body fat with the US Navy method.'
+              : 'Add height, neck, abdomen, and Male or Female on Profile to estimate body fat with the US Navy method.'
+            : profile.gender === 'female'
+              ? 'US Navy estimate for women uses height, neck, waist, and hips from Profile.'
+              : 'US Navy estimate for men uses height, neck, and abdomen from Profile.'}
+        </Text>
+      </View>
 
       <Text style={styles.sectionLabel}>Records</Text>
       <View style={ui.card}>
@@ -153,23 +175,24 @@ const styles = StyleSheet.create({
     color: '#000000',
     fontWeight: '700',
   },
-  volumeRow: {
+  bodyCard: {
+    marginBottom: 20,
+  },
+  bodyRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 10,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#2c2c2e',
+    alignItems: 'center',
+    paddingVertical: 6,
   },
-  volumeWeek: {
+  bodyLabel: {
+
+    fontWeight: '900',
     color: '#d1d1d6',
-    fontSize: 15,
+    fontSize: 16,
   },
-  volumeWeekCurrent: {
-    color: '#ffffff',
-    fontWeight: '600',
-  },
-  volumeValue: {
-    color: '#8e8e93',
-    fontSize: 15,
+  bodyValue: {
+    color: '#FFEE00',
+    fontSize: 22,
+    fontWeight: '700',
   },
 });

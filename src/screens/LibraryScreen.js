@@ -4,7 +4,7 @@ import { ui } from '../theme';
 
 export default function LibraryScreen() {
   return (
-    <View>
+    <View style={ui.view}>
       <Text style={ui.screenTitle}>Library</Text>
       <Text style={ui.screenLead}>
         Look up a lift without starting one. Start still opens today's routine.
@@ -17,3 +17,4 @@ export default function LibraryScreen() {
     </View>
   );
 }
+  

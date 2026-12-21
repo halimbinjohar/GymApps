@@ -48,7 +48,7 @@ export default function RegisterScreen({ onSignIn, onRegistered }) {
   }
 
   return (
-    <View>
+    <View style={ui.view}>
       <Text style={styles.kicker}>First session</Text>
       <Text style={styles.greeting}>Hello,</Text>
       <Text style={ui.screenTitle}>Create account</Text>
@@ -64,18 +64,12 @@ export default function RegisterScreen({ onSignIn, onRegistered }) {
       )}
 
       <View style={styles.motiveRow}>
-        <View style={styles.motive}>
-          <Text style={styles.motiveMark}>01</Text>
-          <Text style={styles.motiveText}>Show up</Text>
-        </View>
-        <View style={styles.motive}>
-          <Text style={styles.motiveMark}>02</Text>
-          <Text style={styles.motiveText}>Log sets</Text>
-        </View>
-        <View style={styles.motive}>
-          <Text style={styles.motiveMark}>03</Text>
-          <Text style={styles.motiveText}>Come back</Text>
-        </View>
+        {['Show up', 'Log sets', 'Come back'].map((label, index) => (
+          <View key={label} style={styles.motive}>
+            <Text style={styles.motiveMark}>0{index + 1}</Text>
+            <Text style={styles.motiveText}>{label}</Text>
+          </View>
+        ))}
       </View>
 
       <View style={styles.formCard}>
@@ -153,7 +147,7 @@ export default function RegisterScreen({ onSignIn, onRegistered }) {
             pressed && ready && !busy && ui.pressed,
           ]}
         >
-          <Text style={styles.buttonText}>{busy ? 'Creating account…' : 'Start my log'}</Text>
+          <Text style={styles.buttonText}>{busy ? 'Creating Account…' : 'Start My Log'}</Text>
         </Pressable>
       </View>
 

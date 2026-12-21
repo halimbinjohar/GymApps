@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { formatWeight, PLAN } from '../plan';
 import { ui } from '../theme';
 
-export default function TrainScreen({ today, unit, rest, onLeave }) {
+export default function TrainScreen({ today, unit, rest, firstSession, onLeave }) {
   const routine = PLAN[today.getDay()];
   const weight = formatWeight(52, unit);
 
@@ -16,26 +16,39 @@ export default function TrainScreen({ today, unit, rest, onLeave }) {
       {routine === 'Pull' ? (
         <>
           <Text style={ui.cardTitle}>Lat pulldown</Text>
-          <View style={ui.metaRow}>
-            <Text style={ui.metaLabel}>Last time</Text>
-            <Text style={ui.metaValue}>{weight} × 10</Text>
-          </View>
-          <View style={styles.setRow}>
-            <Text style={styles.setIndex}>Set 1</Text>
-            <Text style={styles.setDetail}>{weight} × 10</Text>
-            <Text style={styles.setState}>Ticked</Text>
-          </View>
-          <View style={styles.setRow}>
-            <Text style={styles.setIndex}>Set 2</Text>
-            <Text style={styles.setDetail}>{weight} ×</Text>
-            <Text style={styles.setState}>Open</Text>
-          </View>
-          <Text style={ui.bodyCopy}>Tick starts the {rest} s rest. The tab bar stays hidden until you leave.</Text>
+          {firstSession ? null : (
+            <View style={ui.metaRow}>
+              <Text style={ui.metaLabel}>Last time</Text>
+              <Text style={ui.metaValue}>{weight} × 10</Text>
+            </View>
+          )}
+          {(firstSession
+            ? [{ label: 'Set 1', detail: `${weight} ×`, state: 'Open' }]
+            : [
+                { label: 'Set 1', detail: `${weight} × 10`, state: 'Ticked' },
+                { label: 'Set 2', detail: `${weight} ×`, state: 'Open' },
+              ]
+          ).map((set) => (
+            <View key={set.label} style={styles.setRow}>
+              <Text style={styles.setIndex}>{set.label}</Text>
+              <Text style={styles.setDetail}>{set.detail}</Text>
+              <Text style={styles.setState}>{set.state}</Text>
+            </View>
+          ))}
+          <Text style={ui.bodyCopy}>
+            {firstSession
+              ? `Your first sets start here. Tick will use the ${rest} s rest. The tab bar stays hidden until you leave.`
+              : `Tick starts the ${rest} s rest. The tab bar stays hidden until you leave.`}
+          </Text>
         </>
       ) : (
         <>
           <Text style={ui.cardTitle}>{routine}</Text>
-          <Text style={ui.bodyCopy}>One exercise at a time. The chart names the open exercise for Pull.</Text>
+          <Text style={ui.bodyCopy}>
+            {firstSession
+              ? 'Your first session. One exercise at a time — the open lift will show here for Pull.'
+              : 'One exercise at a time. The chart names the open exercise for Pull.'}
+          </Text>
         </>
       )}
     </View>

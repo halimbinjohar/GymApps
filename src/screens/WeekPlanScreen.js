@@ -7,7 +7,7 @@ export default function WeekPlanScreen({ today, finishedDates, onBack }) {
   const week = Array.from({ length: 7 }, (_, index) => addDays(startOfWeek(today), index));
 
   return (
-    <View>
+    <View style={ui.view}>
       <Pressable accessibilityRole="button" onPress={onBack} style={ui.backButton}>
         <Text style={ui.backText}>‹ Today</Text>
       </Pressable>
@@ -49,7 +49,6 @@ const styles = StyleSheet.create({
   },
   planState: {
     color: '#8e8e93',
-    fontSize: 13,
-    textTransform: 'lowercase',
+    fontSize: 12,
   },
 });

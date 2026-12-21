@@ -1,34 +1,60 @@
 # GymApps
 
-GymApps is a personal workout app for one person. It is not a shared gym social app, and it does not sell a subscription for exercise instruction.
+GymApps is a personal training log for one lifter. You sign in, see the day that belongs to you, log the sets in front of you, and come back tomorrow. It is not a social gym app, and it does not sell exercise instruction as a separate product. Form demos live on the lift you are logging.
 
-Other apps hide the animated demo behind a paid plan. GymApps puts that demo on the exercise you are logging, so instruction is part of the set instead of a separate product.
-
-The app follows the flowchart in the preview. These notes describe the product that chart specifies. They do not add screens the chart does not have.
+These notes describe the product from the screens the app shows. They separate what a **new account** sees from what a **returning account** sees. The flowchart sample (Tuesday Pull, Monday already done) is the returning-lifter story, not the first-day story.
 
 | File | What it covers |
 |---|---|
-| [screens.md](screens.md) | Every screen: what is on it, how you get there, how you leave |
-| [training-day.md](training-day.md) | What the app does on a training day, using Tuesday's Pull session |
-| [records.md](records.md) | What is saved, and how last time, volume, PRs, and the dots are counted |
-| [progress.md](progress.md) | The progress rules in full: when numbers update, volume, records, dots, and the month |
+| [screens.md](screens.md) | Every screen: purpose, what is on it, how you enter and leave |
+| [training-day.md](training-day.md) | A returning training day (Tuesday Pull sample) |
+| [records.md](records.md) | Account, settings, plan, sets, and what “empty” means for a new log |
+| [progress.md](progress.md) | When history numbers change |
+
+## Purpose
+
+1. Get the lifter into an account (Sign in or Create account).
+2. Put them on the right **home** for that account state.
+3. On a training day, open Train for the weekday’s routine without picking a workout list.
+4. Save finished sets so last time, volume, and Progress mean something on the next visit.
+
+## Two homes after auth
+
+The main menu after auth is not one screen with two greetings. It is two product states.
+
+| Path | Lands on | What that home is for |
+|---|---|---|
+| **Create account** → Start my log | **First session** home | Empty log. Confirm who you are, see that the week is assigned, take the first Start (or open Week plan / Profile). No last-time history, no finished dots from a past life. |
+| **Sign in** (or Google for an existing account) | **Today** (returning) | Resume the week you already live in. Week strip shows done / now / missed / rest. Start or Resume. Last time when this routine was finished before. Progress and Library are useful. |
+
+Create account copy already says **First session** and **Start my log**. Sign in copy says the week is already planned and the day is yours. The homes after those buttons should match that promise.
+
+**Built so far.** Create account and new Google users open **First session** home (empty strip, no Last time, first-session lead). Sign in for an existing log opens **Today (returning)** with demo week history. The first-session flag stays until Finish lands.
 
 ## Who it is for
 
-One lifter. In the flowchart that person is John Doe. The name is editable. There is no second account, no friends list, and no public profile.
+One lifter per account. Name is editable on Profile. No friends list, no public profile, no second person on the same log.
 
-## What a normal visit is
+Sign in with email and password, or Google.
 
-On a training day the app does four things, in this order:
+## Screen map
 
-1. **Today** shows the weekday's routine and one button, Start.
-2. **Train** logs each set. The previous performance is already filled in. Ticking a set starts the rest timer.
-3. **Summary** shows how long it took, how much was lifted, and whether anything was a personal record.
-4. The app returns to **Today** and marks that weekday done.
+```
+Signed out
+  ├─ Sign in ───────────────► Today (returning home)
+  └─ Create account ────────► First session home
+                                    │
+Signed in tabs                      ▼
+  Today / First session ──► Train (hides tabs) ──► Leave → Resume
+                         └► Week plan
+  Library
+  Progress
+  Profile ──► Sign out → Sign in
+```
 
-Library, Progress, the week plan, and profile settings exist. None of them is a step you must pass through to start or finish.
+Finish → Summary → mark day done remains the product end of a training day once logging is complete. Until then, Leave / Resume is the live exit from Train.
 
-## The sample week
+## Sample week (returning lifter)
 
 | Day | Routine |
 |---|---|
@@ -40,12 +66,4 @@ Library, Progress, the week plan, and profile settings exist. None of them is a 
 | Saturday | Rest |
 | Sunday | Rest |
 
-The flowchart is drawn on Tuesday, before Pull is finished. Monday is already done. Thursday and Friday are still ahead.
-
-## What the app will not do
-
-- It will not open on a month calendar.
-- It will not make you pick from a workout list before the first set.
-- It will not leave you on an analysis screen after the last set.
-- It will not put the form demo in front of Start. The demo opens from the exercise you are already doing.
-- It will not keep the tab bar on screen during a session. Train covers the screen until you finish.
+The flowchart is Tuesday before Pull is finished. Monday is already done. That picture belongs to **Today (returning)**, not to First session.

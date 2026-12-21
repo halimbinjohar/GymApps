@@ -3,11 +3,23 @@ import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { GreatVibes_400Regular } from '@expo-google-fonts/great-vibes';
 import { onAuthStateChanged } from 'firebase/auth';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Modal,
+  Platform,
+  ScrollView,
+  StatusBar as NativeStatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import TabBar from './src/components/TabBar';
+import { deleteAccount } from './src/auth';
 import { auth } from './src/firebase';
-import { atMidnight, startOfWeek } from './src/plan';
+import { demoFinishedDates, isFirstSession } from './src/homeMode';
+import { atMidnight } from './src/plan';
+import { EMPTY_PROFILE, loadProfile, saveProfile } from './src/profile';
 import LibraryScreen from './src/screens/LibraryScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
@@ -15,18 +27,20 @@ import RegisterScreen from './src/screens/RegisterScreen';
 import TodayScreen from './src/screens/TodayScreen';
 import TrainScreen from './src/screens/TrainScreen';
 import WeekPlanScreen from './src/screens/WeekPlanScreen';
-import YouScreen from './src/screens/YouScreen';
+import ProfileScreen from './src/screens/ProfileScreen';
 
-const TOP_INSET = Platform.OS === 'android' ? 36 : 16;
+const STATUS_BAR_HEIGHT =
+  Platform.OS === 'android'
+    ? NativeStatusBar.currentHeight ?? 24
+    : Platform.OS === 'ios'
+      ? 47
+      : 0;
+const TOP_INSET = STATUS_BAR_HEIGHT + (Platform.OS === 'web' ? 16 : 12);
 const BOTTOM_INSET = Platform.OS === 'android' ? 56 : 34;
 
 export default function App() {
   const [fontsLoaded] = useFonts({ GreatVibes_400Regular });
   const today = useMemo(() => atMidnight(new Date()), []);
-  const finishedDates = useMemo(() => {
-    const monday = startOfWeek(today);
-    return monday < today ? [monday] : [];
-  }, [today]);
 
   const [tab, setTab] = useState('Today');
   const [overlay, setOverlay] = useState(null);
@@ -36,59 +50,123 @@ export default function App() {
   const [rest, setRest] = useState(90);
   const [user, setUser] = useState(() => (auth ? undefined : null));
   const [authPage, setAuthPage] = useState('login');
+  const [firstSession, setFirstSession] = useState(false);
+  const [finishedDates, setFinishedDates] = useState([]);
+  const [homeReady, setHomeReady] = useState(false);
+  const [profile, setProfile] = useState(EMPTY_PROFILE);
+  const [profileUid, setProfileUid] = useState(null);
+  const [deletingAccount, setDeletingAccount] = useState(false);
 
   useEffect(() => {
     if (!auth) return undefined;
     let signedInUid = null;
-    return onAuthStateChanged(auth, (next) => {
+    let cancelled = false;
+
+    const unsubscribe = onAuthStateChanged(auth, (next) => {
       setUser(next);
       if (!next) {
         signedInUid = null;
         setTab('Today');
         setOverlay(null);
         setSessionOpen(false);
+        setFirstSession(false);
+        setFinishedDates([]);
+        setProfile({ ...EMPTY_PROFILE });
+        setProfileUid(null);
+        setName('John Doe');
+        setUnit('kg');
+        setRest(90);
+        setHomeReady(true);
         return;
       }
-      if (next.uid !== signedInUid) {
-        signedInUid = next.uid;
-        if (next.displayName) setName(next.displayName);
-        setTab('Today');
-        setOverlay(null);
-      }
+
+      if (next.uid === signedInUid) return;
+      signedInUid = next.uid;
+      setHomeReady(false);
+      if (next.displayName) setName(next.displayName);
+      setTab('Today');
+      setOverlay(null);
+
+      (async () => {
+        await Promise.resolve();
+        let first = await isFirstSession(next.uid);
+        if (!first) {
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          first = await isFirstSession(next.uid);
+        }
+        const saved = await loadProfile(next.uid);
+        if (cancelled || signedInUid !== next.uid) return;
+        setFirstSession(first);
+        setFinishedDates(first ? [] : demoFinishedDates(today));
+        setProfile(saved);
+        if (saved.name != null) setName(saved.name);
+        else if (next.displayName) setName(next.displayName);
+        else setName('John Doe');
+        setUnit(saved.unit === 'lb' ? 'lb' : 'kg');
+        setRest(Number.isFinite(saved.rest) ? saved.rest : 90);
+        setProfileUid(next.uid);
+        setHomeReady(true);
+      })();
     });
-  }, []);
 
-  if (!fontsLoaded || user === undefined) return null;
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, [today]);
 
-  if (!user) {
-    return (
-      <View style={styles.screen}>
-        <ScrollView
-          style={styles.scroll}
-          contentContainerStyle={[
-            styles.content,
-            { paddingTop: TOP_INSET, paddingBottom: BOTTOM_INSET + 24 },
-          ]}
-          keyboardShouldPersistTaps="handled"
-        >
-          {authPage === 'register' ? (
-            <RegisterScreen
-              onSignIn={() => setAuthPage('login')}
-              onRegistered={(displayName) => setName(displayName)}
-            />
-          ) : (
-            <LoginScreen onCreateAccount={() => setAuthPage('register')} />
-          )}
-        </ScrollView>
-        <StatusBar style="light" />
-      </View>
-    );
+  useEffect(() => {
+    if (!profileUid || user?.uid !== profileUid) return;
+    saveProfile(profileUid, {
+      ...profile,
+      name,
+      unit,
+      rest,
+    }).catch(() => {});
+  }, [profileUid, user?.uid, profile, name, unit, rest]);
+
+  async function handleDeleteAccount() {
+    setDeletingAccount(true);
+    const started = Date.now();
+    try {
+      await deleteAccount();
+      const remaining = 800 - (Date.now() - started);
+      if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, remaining));
+    } finally {
+      setAuthPage('login');
+      setDeletingAccount(false);
+    }
   }
 
-  const training = overlay === 'train';
+  function handleRegistered(displayName) {
+    setName(displayName);
+    setFirstSession(true);
+    setFinishedDates([]);
+  }
+
+  if (!fontsLoaded || user === undefined || (user && !homeReady)) return null;
+
+  const training = Boolean(user) && overlay === 'train';
   let body;
-  if (training) {
-    body = <TrainScreen today={today} unit={unit} rest={rest} onLeave={() => setOverlay(null)} />;
+  if (!user) {
+    body = authPage === 'register' ? (
+      <RegisterScreen
+        onSignIn={() => setAuthPage('login')}
+        onRegistered={handleRegistered}
+      />
+    ) : (
+      <LoginScreen onCreateAccount={() => setAuthPage('register')} />
+    );
+  } else if (training) {
+    body = (
+      <TrainScreen
+        today={today}
+        unit={unit}
+        rest={rest}
+        firstSession={firstSession}
+        onLeave={() => setOverlay(null)}
+      />
+    );
   } else if (overlay === 'week') {
     body = (
       <WeekPlanScreen
@@ -100,10 +178,10 @@ export default function App() {
   } else if (tab === 'Library') {
     body = <LibraryScreen />;
   } else if (tab === 'Progress') {
-    body = <ProgressScreen today={today} finishedDates={finishedDates} />;
-  } else if (tab === 'You') {
+    body = <ProgressScreen today={today} finishedDates={finishedDates} profile={profile} />;
+  } else if (tab === 'Profile') {
     body = (
-      <YouScreen
+      <ProfileScreen
         name={name}
         setName={setName}
         email={user.email}
@@ -111,6 +189,10 @@ export default function App() {
         setUnit={setUnit}
         rest={rest}
         setRest={setRest}
+        profile={profile}
+        setProfile={setProfile}
+        accountPhoto={user.photoURL}
+        onDeleteAccount={handleDeleteAccount}
       />
     );
   } else {
@@ -120,6 +202,8 @@ export default function App() {
         today={today}
         finishedDates={finishedDates}
         sessionOpen={sessionOpen}
+        firstSession={firstSession}
+        photo={profile.photo || user.photoURL}
         onStart={() => {
           setSessionOpen(true);
           setOverlay('train');
@@ -130,21 +214,20 @@ export default function App() {
   }
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { paddingTop: TOP_INSET }]}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={[
           styles.content,
           {
-            paddingTop: TOP_INSET,
-            paddingBottom: training ? BOTTOM_INSET + 24 : 16,
+            paddingBottom: !user || training ? BOTTOM_INSET + 24 : 16,
           },
         ]}
         keyboardShouldPersistTaps="handled"
       >
         {body}
       </ScrollView>
-      {training ? null : (
+      {!user || training ? null : (
         <TabBar
           tab={overlay === 'week' ? 'Today' : tab}
           onChange={(next) => {
@@ -154,6 +237,12 @@ export default function App() {
         />
       )}
       <StatusBar style="light" />
+      <Modal visible={deletingAccount} transparent animationType="fade" onRequestClose={() => {}}>
+        <View style={styles.deletingOverlay}>
+          <ActivityIndicator size="large" color="#FFEE00" />
+          <Text style={styles.deletingText}>Deleting your account…</Text>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -168,5 +257,17 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: 20,
+  },
+  deletingOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.88)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 16,
+  },
+  deletingText: {
+    color: '#ffffff',
+    fontSize: 18,
+    fontWeight: '600',
   },
 });

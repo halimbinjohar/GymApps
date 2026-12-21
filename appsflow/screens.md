@@ -1,136 +1,187 @@
 # Screens
 
-There are seven places in the app. Three of them are the session. Four of them are outside it.
+Screens are grouped by when they appear: **signed out**, **first session**, **returning home**, **session**, and **always available tabs**.
 
-The bar you see when you are not training is **Today**, **Library**, **Progress**, and **You**. The week plan is opened from Today. It is not on the bar. Train hides the bar until the session is finished.
+## Signed out
 
-## Today
+### Sign in
 
-Today is the screen the app opens on.
+**Purpose.** Open an existing log. This path must land on **Today (returning)**, not on a first-session empty home.
 
-**Purpose.** Tell you which routine belongs to this weekday, and start it. Or, if a session is already open, resume it.
+**On screen**
 
-**What is on it**
+- Hello, / Sign in
+- Notice: the week is already planned; open the log and train the day that is yours
+- Motives: Show up, Log sets, Come back
+- Continue with Google
+- Or use email: Email, Password, Sign in
+- New here? Create an account
 
-- The greeting, using the name from You. On the chart: Hello, John Doe.
-- A seven-day strip, Monday to Sunday. This is not a month calendar.
-- The weekday and the routine name. On the chart: Tuesday, Pull.
-- How long the previous session of that routine took. On the chart: Last time, 48 min.
-- One primary button.
+**Leaves to**
 
-**The button**
+- Success → **Today (returning)**
+- Create an account → Create account
+- Empty fields → Enter your email and password
 
-| Situation | Button | What it opens |
+### Create account
+
+**Purpose.** Start a brand-new log. This path must land on **First session** home, not on a returning week with fake history.
+
+**On screen**
+
+- Kicker: First session
+- Hello, / Create account
+- Notice: put your name on the log; after this, Start never asks which workout
+- Same motives and Google
+- Or use email: Name, Email, Password, Confirm password, Start my log
+- Already training? Sign in
+
+**Leaves to**
+
+- Success → **First session** home (name already on the greeting)
+- Sign in → Sign in
+
+---
+
+## First session home
+
+Shown only after Create account (first time this account has a log). Same tab bar as returning (Today, Library, Progress, Profile), but the **Today tab content is different**.
+
+**Purpose.** Confirm the name is on the log, show that a week is assigned, and invite the first Start — without pretending history exists.
+
+**On screen**
+
+- Greeting: Hello, + the name just entered (avatar as on returning Today)
+- Week strip: every training day is upcoming or today-as-now; no done dots from a previous life; rest days read rest
+- Primary card: today’s weekday and routine (or Rest). No Last time row — there is no previous session
+- Primary button: Start when today has a routine (label stays Start, never Resume, until they have left an open first Train)
+- Week plan row: Which routine belongs to each day — first place to understand or later edit the plan
+- Soft lead (product): this is your first session; Start opens today’s routine
+
+**What is not here**
+
+- No Last time, 48 min
+- No Monday already done unless they actually finished Monday
+- No Resume until they have opened Train and used Leave in this visit
+- Progress tab may open, but volume and records stay empty (—)
+
+**Leaves to**
+
+- Start → Train
+- Week plan → Week plan
+- Tabs → Library, Progress, Profile
+
+After the first finished session (Finish → Summary → day marked done), this account permanently uses **Today (returning)** on the next Sign in. First session home is not shown again.
+
+**Built so far.** Create account (and new Google users) open this home with empty finished dates. Sign in without the first-session flag opens Today (returning). The first-session flag should clear when Finish ships.
+
+---
+
+## Today (returning)
+
+Shown after Sign in for an account that already has a log (at least one finished session, or any prior visit that left real week state). Default tab after auth for returning users.
+
+**Purpose.** Answer: what is today, and Start or Resume it.
+
+**On screen**
+
+- Hello, + name from Profile / account; avatar
+- Week strip Mon–Sun with captions: done, now, missed, rest, or routine name
+- Card: weekday, routine or Rest; Last time when this routine was finished before (sample: Pull → 48 min)
+- Start or Resume when the day can be trained; hidden on rest or when today is already finished
+- Week plan row
+
+**Leaves to**
+
+- Start / Resume → Train
+- Week plan → Week plan
+- Tabs → Library, Progress, Profile
+
+---
+
+## Session
+
+### Train
+
+**Purpose.** One exercise at a time for the routine Start opened. Tab bar is hidden.
+
+**On screen (sample Pull)**
+
+- Leave
+- Routine kicker (Pull)
+- Lat pulldown; Last time 52 kg × 10 (unit from Profile); Set 1 Ticked; Set 2 Open
+- Product target: Log, Tick, Rest, Form, Finish
+- Built: sample rows + Leave; Tick/rest explained in copy
+
+**Leaves to**
+
+- Leave → tabs; Today shows Resume while the session is open this visit
+- Finish (product) → Summary
+
+### Summary
+
+**Purpose.** Receipt after Finish. Product target until Finish exists.
+
+**On screen (sample)**
+
+- 48 min, 9,800 kg, 1 PR
+- Then auto-return to Today (returning); that return marks the day done
+- Optional step into Progress
+
+---
+
+## From Today / First session
+
+### Week plan
+
+**Purpose.** Show which routine belongs to which weekday. Does not start a workout.
+
+**On screen**
+
+- ‹ Today
+- Week plan / Assigns the routine. It does not start a workout.
+- Seven rows: day, Push|Pull|Legs|Upper|Rest, state
+
+**Product.** Editable on a rest day. **Built.** Read-only list. Tab bar stays; Today tab stays selected.
+
+---
+
+## Tab bar (signed in)
+
+Visible except on Train.
+
+### Library
+
+**Purpose.** Look up a lift without starting one. Does not change what Start opens.
+
+**On screen.** Title, lead, sample Lat pulldown card. Demo + three cues are product (also via Form on Train).
+
+### Progress
+
+**Purpose.** History when you want it. Opening it changes nothing.
+
+**On screen.** Month grid (earlier / later month); Volume by week; Records.
+
+- First session account: empty volume (—), empty records, empty finished squares
+- Returning: filled days and totals from finished sessions (product; sample UI may still show — until Finish writes data)
+
+### Profile
+
+**Purpose.** The lifter’s profile, body measurements, goal, and training settings, plus Sign out.
+
+| Control | Sample | Used by |
 |---|---|---|
-| This weekday has a routine, and nothing is in progress | Start | Train, with that routine |
-| A session was started and not finished | Resume, in the same place as Start | The same Train session, on the set you left |
-| This weekday is rest (Wednesday, Saturday, Sunday) | No Start button | Nothing. There is no routine to open |
+| Email (lead) | account email | identity |
+| Profile image | photo, with Change photo and Remove photo | Profile and the picture beside the greeting on Today |
+| Name | John Doe | greeting |
+| Body weight | 78 kg, or lb | profile |
+| Height | 178 cm, or in | profile |
+| Waist | 84 cm, or in | profile |
+| Goal | Build strength, Build muscle, Lose fat, Stay consistent | profile |
+| Unit | kg / lb | Train weights, Summary volume, and body measurement units |
+| Default rest | 90 s (− / +, 15–300) | Tick timer |
+| Sign out | — | back to Sign in |
 
-Start never asks you to choose a workout. The week plan already chose it.
+The screen groups these under **Profile**, **Body**, and **Training**. Changes are saved for the signed-in account on this device.
 
-**How you leave**
-
-- Start or Resume goes to Train.
-- The bar can open Library, Progress, or You.
-- Editing the week is a separate visit from Today, used on a rest day.
-
-## Train
-
-Train is one exercise at a time, from the routine Start opened.
-
-**Purpose.** Log the set in front of you, with the last performance visible, then rest.
-
-**What is on it, for the exercise in the chart**
-
-- The exercise name: Lat pulldown.
-- Last time: 52 kg × 10. That is the most recent ticked set of this exercise, copied forward so the weight is already there.
-- The set list. Set 1 is ticked at 52 kg × 10. Set 2 is open: 52 kg is filled in, reps are empty.
-- Three actions that repeat for every set: Log, Tick, Rest.
-- Form: the animation and 3 cues for this exercise only.
-
-**Log, Tick, Rest**
-
-| Action | Result |
-|---|---|
-| Log | Weight and reps sit on the open row. The row is still a draft. |
-| Tick | The row counts. It can update last time, volume, and a personal record. |
-| Rest | A timer starts. The length is the default from You, 90 seconds in the sample. When it ends, the next empty row is the one you log. |
-
-When that exercise's sets are done, Train shows the next exercise in the routine and the same three actions start again, using that exercise's own last time.
-
-The last exercise does not lead to another exercise. It leads to Finish.
-
-**Form**
-
-Form opens the library entry for the exercise on screen. The demo loops. Three cues are shown. Closing it puts you back on the same open set. The weight you already typed is still there. You do not go through Form to reach Start.
-
-**How you leave**
-
-Finish closes the session and opens Summary. Finish is allowed before the last exercise. Rows that were never ticked are not part of the totals. The day still counts as done.
-
-You cannot leave Train by the tab bar. The bar is not on this screen.
-
-## Summary
-
-Summary is the receipt for the session you just closed. You do not edit the workout here.
-
-**What is on it, for the sample session**
-
-- 48 min. Time from Start to Finish.
-- 9,800 kg. Every ticked set, as weight × reps, added together.
-- 1 PR. One ticked set beat that exercise's previous best.
-
-Under those figures the screen says you do not stay here, Tuesday's dot fills in, and you go back to Today. Charts are offered underneath, and you can ignore them.
-
-**How you leave**
-
-The app returns to Today on its own after the receipt. That return is what changes Tuesday from "now" to "done". Opening Progress is optional and is not required for the day to be marked.
-
-## Week plan
-
-**Purpose.** Decide which routine belongs to which weekday. It does not start a workout.
-
-The assignments on the chart are Push, Pull, Legs, and Upper, on Monday, Tuesday, Thursday, and Friday. The other three days are rest.
-
-Each routine is an ordered list of exercises. The chart shows the exercise Train is currently on, not the whole list. Pull includes lat pulldown. When lat pulldown's sets are finished, Train moves to the next exercise in Pull.
-
-**When you edit it.** On a rest day. Changing Tuesday's row changes what Start will open next Tuesday. It does not open Train by itself.
-
-**How you get there.** From Today. It is not on the tab bar, and it is not a step between Today and Train.
-
-## You
-
-**Purpose.** The three settings the rest of the app reads.
-
-| Setting | Sample | Used by |
-|---|---|---|
-| Name | John Doe | The greeting on Today |
-| Unit | kg or lb | Weights in Train, and the volume on Summary. The sample is kg. |
-| Default rest | 90 s | The timer that starts when you tick a set |
-
-You is on the tab bar. It is not on the way to Start. The chart describes it as opened rarely.
-
-## Library
-
-**Purpose.** Hold the form instruction for each exercise: a demo that loops, and three cues.
-
-**During a session.** Opened only from Form on the exercise you are logging. Lat pulldown's Form opens lat pulldown's demo and lat pulldown's three cues.
-
-**Outside a session.** Library is on the tab bar, so you can look up a lift without starting one. Looking one up does not change what Start will open. Start still opens the weekday's routine.
-
-Library is not a catalog you must walk through before the first set.
-
-## Progress
-
-**Purpose.** The history you open when you want it. This is the analysis screen, and it is not required after a workout.
-
-**What is on it**
-
-- Finished days. A month grid. Filled squares are finished sessions. Today is marked. This is the only month calendar in the app. Today uses the week strip instead.
-- Volume by week. The same total Summary shows for one session, added up across each week.
-- The PR list. Exercises whose best ticked set has changed, including the one record from the sample session.
-
-**How you get there**
-
-- From the tab bar, any time Train is not covering the screen.
-- From Summary, as an optional next step. Skipping it still marks the day done.
+Sign out clears the open session UI for that visit. The saved profile remains for the next sign-in.
