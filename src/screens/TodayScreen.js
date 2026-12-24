@@ -1,7 +1,7 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import DayMark from '../components/DayMark';
-import { addDays, DAY_NAMES, DAY_SHORT, dayState, PLAN, sameDay, startOfWeek } from '../plan';
+import { addDays, DAY_NAMES, DAY_SHORT, dayState, sameDay, startOfWeek } from '../plan';
 import { ui } from '../theme';
 
 export default function TodayScreen({
@@ -11,10 +11,11 @@ export default function TodayScreen({
   sessionOpen,
   firstSession,
   photo,
+  plan,
   onStart,
   onOpenWeek,
 }) {
-  const routine = PLAN[today.getDay()];
+  const routine = plan[today.getDay()];
   const week = Array.from({ length: 7 }, (_, index) => addDays(startOfWeek(today), index));
   const canTrain = Boolean(routine) && !finishedDates.some((done) => sameDay(done, today));
   const showLastTime = !firstSession && routine === 'Pull';
@@ -42,8 +43,8 @@ export default function TodayScreen({
 
       <View style={styles.weekStrip}>
         {week.map((date) => {
-          const state = dayState(date, today, finishedDates);
-          const dayRoutine = PLAN[date.getDay()];
+          const state = dayState(date, today, finishedDates, plan);
+          const dayRoutine = plan[date.getDay()];
           const caption = state === 'upcoming' ? dayRoutine : state;
           return (
             <View key={date.toISOString()} style={styles.weekDay}>

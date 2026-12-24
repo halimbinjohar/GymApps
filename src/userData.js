@@ -14,6 +14,8 @@ const FIELDS_KEY = (uid) => `gymapps:profileFields:${uid}`;
 const PHOTO_KEY = (uid) => `gymapps:photo:${uid}`;
 const DIRTY_KEY = (uid) => `gymapps:unsynced:${uid}`;
 const FIRST_SESSION_KEY = (uid) => `gymapps:firstSession:${uid}`;
+const PLAN_KEY = (uid) => `gymapps:weekPlan:${uid}`;
+const PLAN_DIRTY_KEY = (uid) => `gymapps:weekPlanUnsynced:${uid}`;
 
 let database = null;
 if (app && firebaseConfig.databaseURL) {
@@ -254,6 +256,54 @@ export function saveUserProfile(uid, profile) {
   return localWrite;
 }
 
+export async function loadUserPlan(uid) {
+  if (!uid) return null;
+  const [localRaw, dirtyRaw] = await AsyncStorage.multiGet([PLAN_KEY(uid), PLAN_DIRTY_KEY(uid)])
+    .then((entries) => entries.map(([, value]) => value))
+    .catch(() => [null, null]);
+  const local = parseObject(localRaw);
+
+  if (!database) return local;
+  try {
+    const snapshot = await withTimeout(get(userRef(uid, 'plan')));
+    const remote = snapshot.exists() ? snapshot.val() : null;
+    if (local && (dirtyRaw === '1' || remote == null)) {
+      try {
+        await update(userRef(uid, 'plan'), local);
+        await AsyncStorage.setItem(PLAN_DIRTY_KEY(uid), '0');
+      } catch {
+      }
+      return local;
+    }
+    if (remote && typeof remote === 'object') {
+      await AsyncStorage.multiSet([
+        [PLAN_KEY(uid), JSON.stringify(remote)],
+        [PLAN_DIRTY_KEY(uid), '0'],
+      ]).catch(() => {});
+      return remote;
+    }
+    return local;
+  } catch {
+    return local;
+  }
+}
+
+export async function saveUserPlan(uid, plan) {
+  if (!uid) return;
+  const stored = {};
+  for (let day = 0; day <= 6; day += 1) stored[day] = plan[day] || 'Rest';
+  await AsyncStorage.multiSet([
+    [PLAN_KEY(uid), JSON.stringify(stored)],
+    [PLAN_DIRTY_KEY(uid), '1'],
+  ]).catch(() => {});
+  if (!database) return;
+  try {
+    await update(userRef(uid, 'plan'), stored);
+    await AsyncStorage.setItem(PLAN_DIRTY_KEY(uid), '0');
+  } catch {
+  }
+}
+
 export async function markRemoteFirstSession(uid) {
   if (!uid || !database) return;
   try {
@@ -314,6 +364,8 @@ export async function removeLocalUserData(uid) {
       PHOTO_KEY(uid),
       DIRTY_KEY(uid),
       FIRST_SESSION_KEY(uid),
+      PLAN_KEY(uid),
+      PLAN_DIRTY_KEY(uid),
     ]),
   ).catch(() => {});
   users.delete(uid);

@@ -8,6 +8,18 @@ export const PLAN = {
   6: null,
 };
 
+export const ROUTINES = ['Push', 'Pull', 'Legs', 'Upper', 'Rest'];
+
+export function normalizePlan(value) {
+  if (!value || typeof value !== 'object') return { ...PLAN };
+  const plan = {};
+  for (let day = 0; day <= 6; day += 1) {
+    const routine = value[day];
+    plan[day] = ROUTINES.includes(routine) && routine !== 'Rest' ? routine : null;
+  }
+  return plan;
+}
+
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 export const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -48,9 +60,9 @@ export function formatWeight(kg, unit) {
   return `${kg} kg`;
 }
 
-export function dayState(date, today, finishedDates) {
+export function dayState(date, today, finishedDates, plan = PLAN) {
   if (finishedDates.some((done) => sameDay(done, date))) return 'Done';
-  if (!PLAN[date.getDay()]) return 'Rest';
+  if (!plan[date.getDay()]) return 'Rest';
   if (sameDay(date, today)) return 'Now';
   return date < today ? 'Missed' : 'Upcoming';
 }

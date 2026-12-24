@@ -33,7 +33,8 @@
         {
           "iosUrlScheme": "com.googleusercontent.apps.903072576023-apoba9o8eb6aeu3f9ojsier6mjlcakjb"
         }
-      ]
+      ],
+      "expo-asset"
     ]
   }
 }

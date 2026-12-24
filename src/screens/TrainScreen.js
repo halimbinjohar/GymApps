@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { formatWeight, PLAN } from '../plan';
+import { formatWeight } from '../plan';
 import { ui } from '../theme';
 
-export default function TrainScreen({ today, unit, rest, firstSession, onLeave }) {
-  const routine = PLAN[today.getDay()];
+export default function TrainScreen({ today, unit, rest, firstSession, plan, onLeave }) {
+  const routine = plan[today.getDay()];
   const weight = formatWeight(52, unit);
 
   return (

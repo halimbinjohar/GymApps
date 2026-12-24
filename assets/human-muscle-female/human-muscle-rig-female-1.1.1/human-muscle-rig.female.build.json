@@ -1,0 +1,9 @@
+{
+ "name": "human-muscle-rig.female",
+ "version": "1.1.1",
+ "commit": "c62373fefc35a4b583362d083f9fe0bceca6ac77",
+ "modified": false,
+ "builtAt": "2026-12-24T00:33:18Z",
+ "metadataSha256": "77cdd91fee101b8422882149c9706bb139aa3f8408a51d4f6aa7dbd60fe8e989",
+ "skeletonSha256": "d8f30ca44c613fa52b1a6b1d6b6adb51036ec653a88b381cdb7a1df4f59bdd36"
+}

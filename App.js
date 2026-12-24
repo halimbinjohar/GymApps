@@ -18,7 +18,8 @@ import TabBar from './src/components/TabBar';
 import { deleteAccount } from './src/auth';
 import { auth } from './src/firebase';
 import { demoFinishedDates, isFirstSession } from './src/homeMode';
-import { atMidnight } from './src/plan';
+import { atMidnight, PLAN } from './src/plan';
+import { loadWeekPlan, saveWeekPlan } from './src/weekPlan';
 import { EMPTY_PROFILE, loadProfile, saveProfile } from './src/profile';
 import LibraryScreen from './src/screens/LibraryScreen';
 import LoginScreen from './src/screens/LoginScreen';
@@ -56,6 +57,8 @@ export default function App() {
   const [profile, setProfile] = useState(EMPTY_PROFILE);
   const [profileUid, setProfileUid] = useState(null);
   const [deletingAccount, setDeletingAccount] = useState(false);
+  const [plan, setPlan] = useState(PLAN);
+  const [planUid, setPlanUid] = useState(null);
 
   useEffect(() => {
     if (!auth) return undefined;
@@ -73,6 +76,8 @@ export default function App() {
         setFinishedDates([]);
         setProfile({ ...EMPTY_PROFILE });
         setProfileUid(null);
+        setPlan({ ...PLAN });
+        setPlanUid(null);
         setName('John Doe');
         setUnit('kg');
         setRest(90);
@@ -95,7 +100,10 @@ export default function App() {
           first = await isFirstSession(next.uid);
         }
         const saved = await loadProfile(next.uid);
+        const savedPlan = await loadWeekPlan(next.uid);
         if (cancelled || signedInUid !== next.uid) return;
+        setPlan(savedPlan);
+        setPlanUid(next.uid);
         setFirstSession(first);
         setFinishedDates(first ? [] : demoFinishedDates(today));
         setProfile(saved);
@@ -138,6 +146,11 @@ export default function App() {
     }
   }
 
+  function changePlan(nextPlan) {
+    setPlan(nextPlan);
+    if (user?.uid && planUid === user.uid) saveWeekPlan(user.uid, nextPlan).catch(() => {});
+  }
+
   function handleRegistered(displayName) {
     setName(displayName);
     setFirstSession(true);
@@ -164,6 +177,7 @@ export default function App() {
         unit={unit}
         rest={rest}
         firstSession={firstSession}
+        plan={plan}
         onLeave={() => setOverlay(null)}
       />
     );
@@ -172,11 +186,13 @@ export default function App() {
       <WeekPlanScreen
         today={today}
         finishedDates={finishedDates}
+        plan={plan}
+        onChangePlan={changePlan}
         onBack={() => setOverlay(null)}
       />
     );
   } else if (tab === 'Library') {
-    body = <LibraryScreen />;
+    body = <LibraryScreen gender={profile.gender} />;
   } else if (tab === 'Progress') {
     body = <ProgressScreen today={today} finishedDates={finishedDates} profile={profile} />;
   } else if (tab === 'Profile') {
@@ -204,6 +220,7 @@ export default function App() {
         sessionOpen={sessionOpen}
         firstSession={firstSession}
         photo={profile.photo || user.photoURL}
+        plan={plan}
         onStart={() => {
           setSessionOpen(true);
           setOverlay('train');

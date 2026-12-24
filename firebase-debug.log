@@ -1,0 +1,58 @@
+[debug] [2026-12-21T23:49:01.641Z] ----------------------------------------------------------------------
+[debug] [2026-12-21T23:49:01.643Z] Command:       C:\Users\GF63\AppData\Local\nvm\v25.2.1\node.exe C:\Users\GF63\AppData\Local\nvm\v25.2.1\node_modules\firebase-tools\lib\bin\firebase.js database:get /.settings/rules --project gymapps-261216 --instance gymapps-261216-default-rtdb
+[debug] [2026-12-21T23:49:01.643Z] CLI Version:   15.28.2
+[debug] [2026-12-21T23:49:01.644Z] Platform:      win32
+[debug] [2026-12-21T23:49:01.644Z] Node Version:  v25.2.1
+[debug] [2026-12-21T23:49:01.644Z] Detected Agent: cursor
+[debug] [2026-12-21T23:49:01.644Z] Time:          Tue Dec 22 2026 07:49:01 GMT+0800 (Malaysia Time)
+[debug] [2026-12-21T23:49:01.644Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-21T23:49:03.030Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-21T23:49:03.030Z] > authorizing via signed-in user (muhammadhalimbinjohar@gmail.com)
+[debug] [2026-12-21T23:49:03.030Z] [iam] checking project gymapps-261216 for permissions ["firebase.projects.get","firebasedatabase.instances.get"]
+[debug] [2026-12-21T23:49:03.043Z] Checked if tokens are valid: false, expires at: 1747705498820
+[debug] [2026-12-21T23:49:03.044Z] Checked if tokens are valid: false, expires at: 1747705498820
+[debug] [2026-12-21T23:49:03.044Z] > refreshing access token with scopes: []
+[debug] [2026-12-21T23:49:03.046Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-21T23:49:03.046Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-21T23:49:03.174Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-21T23:49:03.174Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-21T23:49:03.175Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/gymapps-261216:testIamPermissions [none]
+[debug] [2026-12-21T23:49:03.175Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/gymapps-261216:testIamPermissions  x-goog-user-project=gymapps-261216
+[debug] [2026-12-21T23:49:03.175Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/gymapps-261216:testIamPermissions {"permissions":["firebase.projects.get","firebasedatabase.instances.get"]}
+[debug] [2026-12-21T23:49:04.299Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/gymapps-261216:testIamPermissions 401
+[debug] [2026-12-21T23:49:04.299Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/gymapps-261216:testIamPermissions {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"CREDENTIALS_MISSING","metadata":{"method":"google.cloudresourcemanager.v1.Projects.TestIamPermissions","service":"cloudresourcemanager.googleapis.com"}}]}}
+[debug] [2026-12-21T23:49:04.299Z] Got a 401 Unauthenticated error for a call that required authentication. Refreshing tokens.
+[debug] [2026-12-21T23:49:04.299Z] Checked if tokens are valid: false, expires at: 1747705498820
+[debug] [2026-12-21T23:49:04.299Z] Checked if tokens are valid: false, expires at: 1747705498820
+[debug] [2026-12-21T23:49:04.299Z] > refreshing access token with scopes: []
+[debug] [2026-12-21T23:49:04.300Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-21T23:49:04.300Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-21T23:49:04.342Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-21T23:49:04.342Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-21T23:49:04.343Z] [iam] error while checking permissions, command may fail: Request to https://cloudresourcemanager.googleapis.com/v1/projects/gymapps-261216:testIamPermissions had HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[debug] [2026-12-21T23:49:04.343Z] Checked if tokens are valid: false, expires at: 1747705498820
+[debug] [2026-12-21T23:49:04.343Z] Checked if tokens are valid: false, expires at: 1747705498820
+[debug] [2026-12-21T23:49:04.343Z] > refreshing access token with scopes: []
+[debug] [2026-12-21T23:49:04.343Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-21T23:49:04.343Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-21T23:49:04.380Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-21T23:49:04.380Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-21T23:49:04.381Z] >>> [apiv2][query] GET https://firebasedatabase.googleapis.com/v1beta/projects/gymapps-261216/locations/-/instances/gymapps-261216-default-rtdb [none]
+[debug] [2026-12-21T23:49:05.683Z] <<< [apiv2][status] GET https://firebasedatabase.googleapis.com/v1beta/projects/gymapps-261216/locations/-/instances/gymapps-261216-default-rtdb 401
+[debug] [2026-12-21T23:49:05.683Z] <<< [apiv2][body] GET https://firebasedatabase.googleapis.com/v1beta/projects/gymapps-261216/locations/-/instances/gymapps-261216-default-rtdb {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"CREDENTIALS_MISSING","metadata":{"service":"firebasedatabase.googleapis.com","method":"google.firebase.database.v1beta.RealtimeDatabaseService.GetDatabaseInstance"}}]}}
+[debug] [2026-12-21T23:49:05.683Z] Got a 401 Unauthenticated error for a call that required authentication. Refreshing tokens.
+[debug] [2026-12-21T23:49:05.683Z] Checked if tokens are valid: false, expires at: 1747705498820
+[debug] [2026-12-21T23:49:05.683Z] Checked if tokens are valid: false, expires at: 1747705498820
+[debug] [2026-12-21T23:49:05.683Z] > refreshing access token with scopes: []
+[debug] [2026-12-21T23:49:05.683Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-21T23:49:05.683Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-21T23:49:05.718Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-21T23:49:05.718Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-21T23:49:05.718Z] Request to https://firebasedatabase.googleapis.com/v1beta/projects/gymapps-261216/locations/-/instances/gymapps-261216-default-rtdb had HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[debug] [2026-12-21T23:49:05.789Z] FirebaseError: Request to https://firebasedatabase.googleapis.com/v1beta/projects/gymapps-261216/locations/-/instances/gymapps-261216-default-rtdb had HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+    at responseToError (C:\Users\GF63\AppData\Local\nvm\v25.2.1\node_modules\firebase-tools\lib\responseToError.js:53:12)
+    at RetryOperation._fn (C:\Users\GF63\AppData\Local\nvm\v25.2.1\node_modules\firebase-tools\lib\apiv2.js:415:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[error] 
+[error] Error: Failed to get instance details for instance: gymapps-261216-default-rtdb. See firebase-debug.log for more details.
